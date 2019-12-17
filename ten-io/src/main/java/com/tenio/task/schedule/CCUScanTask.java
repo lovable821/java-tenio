@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 import com.tenio.api.PlayerApi;
 import com.tenio.configuration.BaseConfiguration;
 import com.tenio.configuration.constant.TEvent;
-import com.tenio.event.EventManager;
+import com.tenio.event.TEventManager;
 import com.tenio.logger.AbstractLogger;
 
 /**
@@ -41,14 +41,6 @@ import com.tenio.logger.AbstractLogger;
  */
 public final class CCUScanTask extends AbstractLogger {
 
-	/**
-	 * @see {@link EventManager}
-	 */
-	private EventManager __events = EventManager.getInstance();
-	/**
-	 * @see {@link PlayerApi}
-	 */
-	private PlayerApi __playerApi = PlayerApi.getInstance();
 	/**
 	 * The period time for retrieving CCU
 	 */
