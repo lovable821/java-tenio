@@ -29,8 +29,7 @@ import java.util.concurrent.TimeUnit;
 import com.tenio.api.PlayerApi;
 import com.tenio.configuration.BaseConfiguration;
 import com.tenio.configuration.constant.TEvent;
-import com.tenio.entities.manager.PlayerManager;
-import com.tenio.event.TEventManager;
+import com.tenio.event.EventManager;
 import com.tenio.logger.AbstractLogger;
 
 /**
@@ -46,15 +45,18 @@ public final class CCUScanTask extends AbstractLogger {
 	 * The period time for retrieving CCU
 	 */
 	private int __ccuScanPeriod;
+	
+	private PlayerApi __playerApi;
 
-	public CCUScanTask(int ccuScanPeriod) {
+	public CCUScanTask(PlayerApi playerApi, int ccuScanPeriod) {
+		__playerApi = playerApi;
 		__ccuScanPeriod = ccuScanPeriod;
 	}
 
 	public void run() {
 		info("CCU SCAN TASK", "Running ...");
 		Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(() -> {
-			__events.emit(TEvent.CCU, __playerApi.countPlayers(), __playerApi.count());
+			EventManager.getEvent().emit(TEvent.CCU, __playerApi.countPlayers(), __playerApi.count());
 		}, 0, __ccuScanPeriod, TimeUnit.SECONDS);
 	}
 
