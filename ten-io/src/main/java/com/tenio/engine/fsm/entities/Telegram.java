@@ -152,7 +152,7 @@ public class Telegram implements Comparable {
 		if (t1 == t2) {
 			return 0;
 		} else {
-			return (t1.getDispatchTime() < t2.getDispatchTime()) ? -1 : 1;
+			return (t1.getDispatchTime() > t2.getDispatchTime()) ? -1 : 1;
 		}
 	}
 
