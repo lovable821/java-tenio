@@ -23,6 +23,8 @@ THE SOFTWARE.
 */
 package com.tenio.pool;
 
+import javax.annotation.concurrent.GuardedBy;
+
 import com.tenio.configuration.constant.Constants;
 import com.tenio.exception.NullElementPoolException;
 import com.tenio.logger.AbstractLogger;
@@ -36,7 +38,9 @@ import com.tenio.message.codec.ByteArrayInputStream;
  */
 public final class ByteArrayInputStreamPool extends AbstractLogger implements IElementPool<ByteArrayInputStream> {
 
+	@GuardedBy("this")
 	private ByteArrayInputStream[] __pool;
+	@GuardedBy("this")
 	private boolean[] __used;
 
 	public ByteArrayInputStreamPool() {

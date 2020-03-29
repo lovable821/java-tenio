@@ -34,11 +34,13 @@ public class ContextInfo {
 	private final Class[] __componentTypes;
 	private final String[] __componentNames;
 	private final String __name;
+	private final int __numberComponents;
 
-	public ContextInfo(String name, String[] componentNames, @SuppressWarnings("rawtypes") Class[] componentTypes) {
+	public ContextInfo(String name, String[] componentNames, @SuppressWarnings("rawtypes") Class[] componentTypes, int numberComponents) {
 		__name = name;
 		__componentNames = componentNames;
 		__componentTypes = componentTypes;
+		__numberComponents = numberComponents;
 	}
 
 	@Override
@@ -58,6 +60,10 @@ public class ContextInfo {
 	@SuppressWarnings("rawtypes")
 	public Class[] getComponentTypes() {
 		return __componentTypes;
+	}
+	
+	public int getNumberComponents() {
+		return __numberComponents;
 	}
 
 }
