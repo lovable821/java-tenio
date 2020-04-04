@@ -23,6 +23,9 @@ THE SOFTWARE.
 */
 package com.tenio.examples.example5;
 
+import com.tenio.examples.example5.constants.Constants;
+import com.tenio.server.Server;
+
 /**
  * @author kong
  */
@@ -32,7 +35,12 @@ public class TestECS {
 	 * The entry point
 	 */
 	public static void main(String[] args) {
-		
+		// Create a world
+		var ecs = new ECS(Constants.DESIGN_WIDTH, Constants.DESIGN_HEIGHT);
+		// Enable debugger window
+		ecs.debug("[TenIO] Server Debugger : ECS");
+		Server.getInstance().getHeartBeatApi().initialize(1);
+		Server.getInstance().getHeartBeatApi().create("ecs", ecs);
 	}
 
 }

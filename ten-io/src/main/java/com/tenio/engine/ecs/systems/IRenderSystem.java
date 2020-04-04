@@ -30,7 +30,6 @@ import com.tenio.engine.physic.graphic.Paint;
  * 
  * @author Kong
  */
-@FunctionalInterface
 public interface IRenderSystem extends ISystem {
 
 	void render(Paint paint);
