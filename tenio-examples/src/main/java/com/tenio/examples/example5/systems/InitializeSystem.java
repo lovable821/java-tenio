@@ -45,7 +45,7 @@ public class InitializeSystem extends AbstractSystem<GameEntity> implements IIni
 		entity.setAnimation(true);
 		entity.setMotion(true);
 		entity.setView(true);
-		entity.addPosition(Constants.DESIGN_WIDTH / 2, Constants.DESIGN_HEIGHT / 2);
+		entity.setPosition(Constants.DESIGN_WIDTH / 2, Constants.DESIGN_HEIGHT / 2);
 	}
 
 }
