@@ -37,13 +37,14 @@ import com.tenio.api.pool.ArrayPool;
 import com.tenio.configuration.constant.Constants;
 import com.tenio.entities.element.TArray;
 import com.tenio.exception.NullElementPoolException;
+import com.tenio.pool.IElementPool;
 
 /**
  * @author kong
  */
 public final class ArrayPoolTest {
 
-	private ArrayPool __arrayPool;
+	private IElementPool<TArray> __arrayPool;
 
 	@BeforeEach
 	public void initialize() {
@@ -78,7 +79,7 @@ public final class ArrayPoolTest {
 	}
 
 	@Test
-	public void createNumberOfElementsShouldLessPoolSize() {
+	public void createNumberOfElementsShouldLessThanPoolSize() {
 		int numberElement = 100;
 		for (int i = 0; i < numberElement; i++) {
 			__arrayPool.get();
