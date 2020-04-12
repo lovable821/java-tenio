@@ -24,6 +24,7 @@ THE SOFTWARE.
 package com.tenio.task.schedule;
 
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 import com.tenio.api.PlayerApi;
@@ -45,7 +46,7 @@ public final class CCUScanTask extends AbstractLogger {
 	 * The period time for retrieving CCU
 	 */
 	private final int __ccuScanPeriod;
-	
+
 	private final PlayerApi __playerApi;
 
 	public CCUScanTask(PlayerApi playerApi, int ccuScanPeriod) {
@@ -53,9 +54,9 @@ public final class CCUScanTask extends AbstractLogger {
 		__ccuScanPeriod = ccuScanPeriod;
 	}
 
-	public void run() {
+	public ScheduledFuture<?> run() {
 		info("CCU SCAN TASK", "Running ...");
-		Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(() -> {
+		return Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(() -> {
 			EventManager.getEvent().emit(TEvent.CCU, __playerApi.countPlayers(), __playerApi.count());
 		}, 0, __ccuScanPeriod, TimeUnit.SECONDS);
 	}
