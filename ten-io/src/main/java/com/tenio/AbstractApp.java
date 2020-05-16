@@ -42,7 +42,7 @@ public abstract class AbstractApp extends AbstractLogger {
 	public void start() {
 		var server = Server.getInstance();
 		server.setExtension(getExtension());
-		if (!server.start(getConfiguration())) {
+		if (server.start(getConfiguration()) != null) {
 			server.shutdown();
 		}
 	}
