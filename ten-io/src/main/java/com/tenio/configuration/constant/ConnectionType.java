@@ -38,5 +38,9 @@ public enum ConnectionType {
 	/**
 	 * Web Socket
 	 */
-	WEB_SOCKET
+	WEB_SOCKET,
+	/**
+	 * HTTP
+	 */
+	HTTP
 }
