@@ -29,8 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.netflix.hystrix.contrib.javanica.annotation.HystrixCommand;
 import com.tenio.mmorpg.authrole.controllers.CommonInterface;
-import com.wishop.common.entities.response.BaseReponse;
-import com.wishop.common.entities.response.BaseReponse.ResponseState;
+import com.tenio.mmorpg.common.entities.response.BaseReponse;
+import com.tenio.mmorpg.common.entities.response.BaseReponse.ResponseState;
 
 @RestController
 public class CommonController implements CommonInterface {
