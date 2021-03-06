@@ -26,8 +26,6 @@ package com.tenio.core.configuration;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import com.tenio.core.configuration.BaseConfiguration;
-
 /**
  * Create your own configurations
  * 
