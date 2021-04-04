@@ -26,13 +26,19 @@ package com.tenio.core.configuration.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.concurrent.ThreadSafe;
+
+import com.google.errorprone.annotations.concurrent.GuardedBy;
+
 /**
  * @author kong
  */
+@ThreadSafe
 public final class HttpConfig {
 
 	private final String __name;
 	private final int __port;
+	@GuardedBy("this")
 	private final List<PathConfig> __paths;
 
 	public HttpConfig(String name, int port) {
@@ -46,11 +52,15 @@ public final class HttpConfig {
 	}
 
 	public List<PathConfig> getPaths() {
-		return __paths;
+		synchronized (__paths) {
+			return __paths;
+		}
 	}
 
 	public void addPath(PathConfig path) {
-		__paths.add(path);
+		synchronized (__paths) {
+			__paths.add(path);
+		}
 	}
 
 	public int getPort() {
