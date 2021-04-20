@@ -47,8 +47,11 @@ import com.tenio.example.client.UDP;
  */
 public final class TestClientMovement implements ISocketListener, IDatagramListener {
 
-	// Expects 240 packets per second in one minute
-	private static int ONE_MINUTE_EXPECT_RECEIVE_PACKETS = 4 * 60;
+	private static float DELAY_CREATION = 0.5f;
+
+	private static int NUMBER_OF_PLAYERS = 100;
+	// 100 objects * 4 times * 60
+	private static int EXPECT_RECEIVE_PACKETS = 4 * 60 * 100;
 
 	/**
 	 * The entry point
@@ -56,40 +59,43 @@ public final class TestClientMovement implements ISocketListener, IDatagramListe
 	 * @throws InterruptedException
 	 */
 	public static void main(String[] args) throws InterruptedException {
-		new TestClientMovement(String.format("broadcaster%d", 0));
+		for (int i = 0; i < NUMBER_OF_PLAYERS; i++) {
+			new TestClientMovement(String.valueOf(i));
+			if (DELAY_CREATION != -1) {
+				Thread.sleep((long) (DELAY_CREATION * 1000));
+			}
+		}
 	}
 
 	private final TCP __tcp;
 	private final UDP __udp;
 	private final String __playerName;
-	private int __countReceivedPacketSizeOneMinute;
-	private int __countUdpPacketsOneMinute;
+	private int __countPacketSize;
+	private int __countUdpPacket;
 
 	public TestClientMovement(String playerName) {
 		__playerName = playerName;
-		__countUdpPacketsOneMinute = 0;
-		__countReceivedPacketSizeOneMinute = 0;
+		__countUdpPacket = 0;
+		__countPacketSize = 0;
 
 		// logging
 		Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(() -> {
 
 			System.out.println(String.format("Player %s -> Packet Count: %d (Loss: %.2f %%) -> Received Data: %.2f KB",
-					__playerName, __countUdpPacketsOneMinute,
-					(float) ((float) (ONE_MINUTE_EXPECT_RECEIVE_PACKETS - __countUdpPacketsOneMinute)
-							/ ONE_MINUTE_EXPECT_RECEIVE_PACKETS * 100),
-					(float) __countReceivedPacketSizeOneMinute / 1000));
+					__playerName, __countUdpPacket,
+					(float) ((float) (EXPECT_RECEIVE_PACKETS - __countUdpPacket) / EXPECT_RECEIVE_PACKETS * 100),
+					(float) __countPacketSize / 1000));
+			__countPacketSize = 0;
+			__countUdpPacket = 0;
 
-			__countReceivedPacketSizeOneMinute = 0;
-			__countUdpPacketsOneMinute = 0;
-
-		}, 0, 1, TimeUnit.MINUTES);
+		}, 1, 1, TimeUnit.MINUTES);
 
 		// create a new TCP object and listen for this port
 		__tcp = new TCP(8032);
 		__tcp.receive(this);
 
 		// create a new UDP object and listen for this port
-		__udp = new UDP(8040, true);
+		__udp = new UDP(8031);
 		__udp.receive(this);
 
 		// send a login request
@@ -102,14 +108,41 @@ public final class TestClientMovement implements ISocketListener, IDatagramListe
 
 	@Override
 	public void onReceivedTCP(CommonObject message) {
-		System.err.println("[RECV FROM SERVER TCP] -> " + message);
+
+		if (message.contain("c")) {
+			System.err.println("[RECV FROM SERVER TCP] -> " + message);
+			switch ((String) message.get("c")) {
+			case "udp": {
+				// now you can send request for UDP connection request
+				var request = CommonObject.newInstance();
+				request.put("u", __playerName);
+				__udp.send(request);
+				System.out.println("Request a UDP connection -> " + request);
+			}
+				break;
+
+			case "udp-done": {
+				// the UDP connected successful, you now can send test requests
+				System.out.println("Start the conversation ...");
+			}
+				break;
+
+			}
+		} else if (message.contain("p")) {
+			__counting(message);
+		}
+
 	}
 
 	@Override
 	public void onReceivedUDP(CommonObject message) {
-		// System.out.println("Received from UDP: " + message);
-		__countUdpPacketsOneMinute++;
-		__countReceivedPacketSizeOneMinute += SerializationUtils.serialize(message).length;
+		// System.err.println("[RECV FROM SERVER UDP] -> " + message);
+		__counting(message);
+	}
+
+	private void __counting(CommonObject message) {
+		__countUdpPacket++;
+		__countPacketSize += SerializationUtils.serialize(message).length;
 	}
 
 }
