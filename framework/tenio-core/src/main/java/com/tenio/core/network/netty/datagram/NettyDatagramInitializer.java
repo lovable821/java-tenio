@@ -29,6 +29,7 @@ import com.tenio.common.msgpack.ByteArrayInputStream;
 import com.tenio.common.pool.IElementsPool;
 import com.tenio.core.event.IEventManager;
 import com.tenio.core.monitoring.traffic.GlobalTrafficShapingHandlerCustomize;
+import com.tenio.core.network.netty.option.WriteQueueOutboundChannelHandler;
 
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.socket.DatagramChannel;
@@ -70,10 +71,10 @@ public final class NettyDatagramInitializer extends ChannelInitializer<DatagramC
 		// converts bytes' array to data chunk (write-down)
 		pipeline.addLast("bytearray-encoder", new ByteArrayEncoder());
 
-		pipeline.addLast("outbound-queue", new WriteQueueOutboundChannelHandler());
+//		pipeline.addLast("outbound-queue", new WriteQueueOutboundChannelHandler());
 
 		// traffic counter
-		pipeline.addLast("traffic-counter", __trafficCounter);
+//		pipeline.addLast("traffic-counter", __trafficCounter);
 
 		// the logic handler
 		pipeline.addLast("handler", new NettyDatagramHandler(__connectionIndex, __eventManager, __commonObjectPool,
