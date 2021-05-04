@@ -25,6 +25,7 @@ package com.tenio.example.example1.injection;
 
 import com.tenio.common.configuration.IConfiguration;
 import com.tenio.core.AbstractApp;
+import com.tenio.core.bootstrap.annotation.ExtBootstrap;
 import com.tenio.core.extension.IExtension;
 import com.tenio.example.server.Configuration;
 
@@ -34,6 +35,7 @@ import com.tenio.example.server.Configuration;
  * @author kong
  *
  */
+@ExtBootstrap
 public final class TestServerLoginDI extends AbstractApp {
 
 	/**
@@ -41,7 +43,7 @@ public final class TestServerLoginDI extends AbstractApp {
 	 */
 	public static void main(String[] params) {
 		var game = new TestServerLoginDI();
-		game.start(ApplicationEntryPoint.class);
+		game.start(TestServerLoginDI.class);
 	}
 
 	@Override
