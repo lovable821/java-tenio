@@ -28,8 +28,6 @@ import java.util.List;
 
 import javax.annotation.concurrent.ThreadSafe;
 
-import com.google.errorprone.annotations.concurrent.GuardedBy;
-
 /**
  * @author kong
  */
@@ -38,7 +36,6 @@ public final class HttpConfig {
 
 	private final String __name;
 	private final int __port;
-	@GuardedBy("this")
 	private final List<PathConfig> __paths;
 
 	public HttpConfig(String name, int port) {
