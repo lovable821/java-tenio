@@ -33,7 +33,7 @@ public interface RoomPlayerSlotGeneratedStrategy {
 
 	void initialize();
 
-	long getFreePlayerSlotInRoom();
+	int getFreePlayerSlotInRoom();
 
 	void freeSlotWhenPlayerLeft(int slot);
 
