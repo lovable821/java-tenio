@@ -23,12 +23,9 @@ THE SOFTWARE.
 */
 package com.tenio.core.manager;
 
-import com.tenio.core.service.Service;
-
 /**
  * @author kong
  */
-// TODO: Add description
-public interface Manager extends Service {
+public interface Manager {
 
 }
