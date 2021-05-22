@@ -30,7 +30,7 @@ import com.tenio.core.network.entities.session.Session;
 /**
  * @author kong
  */
-public interface DatagramIOHandler {
+public interface DatagramIOHandler extends BaseIOHandler {
 
 	void channelRead(DatagramChannel datagramChannel, byte[] binary);
 
