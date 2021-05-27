@@ -39,14 +39,6 @@ import com.tenio.core.event.implement.EventManager;
 //TODO: Add description
 public final class EventHandler {
 
-	public static EventHandler newInstance() {
-		return new EventHandler();
-	}
-
-	private EventHandler() {
-
-	}
-
 	@Autowired
 	private ConnectionEventHandler __connectionEventHandler;
 
