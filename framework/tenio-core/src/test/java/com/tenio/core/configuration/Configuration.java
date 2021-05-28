@@ -27,12 +27,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 /**
- * Create your own configurations
+ * Create your own configurations.
  * 
  * @see CoreConfiguration
- * 
- * @author kong
- *
  */
 public final class Configuration extends CoreConfiguration {
 
