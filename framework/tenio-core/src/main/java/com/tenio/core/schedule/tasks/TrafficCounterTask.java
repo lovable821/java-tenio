@@ -25,14 +25,31 @@ package com.tenio.core.schedule.tasks;
 
 import java.util.concurrent.ScheduledFuture;
 
-import com.tenio.common.loggers.SystemLogger;
-import com.tenio.common.task.schedule.Task;
+import com.tenio.core.event.implement.EventManager;
+import com.tenio.core.network.statistics.NetworkReaderStatistic;
+import com.tenio.core.network.statistics.NetworkWriterStatistic;
 
-public final class TrafficCounterTask extends SystemLogger implements Task {
+public final class TrafficCounterTask extends AbstractTask {
+
+	public static TrafficCounterTask newInstance(EventManager eventManager) {
+		return new TrafficCounterTask(eventManager);
+	}
+
+	private TrafficCounterTask(EventManager eventManager) {
+		super(eventManager);
+	}
 
 	@Override
 	public ScheduledFuture<?> run() {
 		return null;
+	}
+	
+	public void setNetworkReaderStatistic(NetworkReaderStatistic networkReaderStatistic) {
+		
+	}
+
+	public void setNetworkWriterStatistic(NetworkWriterStatistic networkWriterStatistic) {
+		
 	}
 
 }
