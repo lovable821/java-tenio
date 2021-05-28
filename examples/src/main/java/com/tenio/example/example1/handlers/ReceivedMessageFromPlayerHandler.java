@@ -30,18 +30,16 @@ import com.tenio.core.entities.data.ServerMessage;
 import com.tenio.core.extension.AbstractExtension;
 import com.tenio.core.extension.events.EventReceivedMessageFromPlayer;
 import com.tenio.core.network.entities.protocols.implement.ResponseImpl;
+import com.tenio.example.server.SharedKey;
 
-/**
- * @author kong
- */
 @Component
 public final class ReceivedMessageFromPlayerHandler extends AbstractExtension
 		implements EventReceivedMessageFromPlayer {
 
 	@Override
 	public void handle(Player player, ServerMessage message) {
-		var data = ZeroObjectImpl.newInstance().putString("echo",
-				String.format("Echo: ", message.getData().getString("echo")));
+		var data = ZeroObjectImpl.newInstance().putString(SharedKey.KEY_CLIENT_SERVER_ECHO, String.format(
+				"Echo(%s): %s", player.getName(), message.getData().getString(SharedKey.KEY_CLIENT_SERVER_ECHO)));
 		ResponseImpl.newInstance().setContent(data.toBinary()).setRecipient(player).write();
 	}
 
