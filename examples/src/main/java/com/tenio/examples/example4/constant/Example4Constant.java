@@ -27,5 +27,9 @@ public final class Example4Constant {
 
 	public static final int DESIGN_WIDTH = 500;
 	public static final int DESIGN_HEIGHT = 500;
+	
+	private Example4Constant() {
+		
+	}
 
 }
