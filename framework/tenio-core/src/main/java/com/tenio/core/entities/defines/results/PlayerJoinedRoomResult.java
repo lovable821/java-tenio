@@ -31,7 +31,11 @@ public enum PlayerJoinedRoomResult {
 
 	SLOT_UNAVAILABLE_IN_ROOM,
 	
-	DUPLICATED_PLAYER;
+	DUPLICATED_PLAYER,
+	
+	PLAYER_OR_ROOM_UNAVAILABLE,
+	
+	PLAYER_IS_IN_ANOTHER_ROOM;
 	
 	@Override
 	public String toString() {
