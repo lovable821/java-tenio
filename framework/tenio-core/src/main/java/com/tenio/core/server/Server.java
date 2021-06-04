@@ -23,17 +23,11 @@ THE SOFTWARE.
 */
 package com.tenio.core.server;
 
-import java.lang.reflect.InvocationTargetException;
-
-import com.tenio.common.configuration.Configuration;
 import com.tenio.core.api.ServerApi;
-import com.tenio.core.bootstrap.EventHandler;
+import com.tenio.core.bootstrap.BootstrapHandler;
 import com.tenio.core.entities.managers.PlayerManager;
 import com.tenio.core.entities.managers.RoomManager;
 import com.tenio.core.event.implement.EventManager;
-import com.tenio.core.exceptions.ConfigurationException;
-import com.tenio.core.exceptions.NotDefinedSubscribersException;
-import com.tenio.core.exceptions.ServiceRuntimeException;
 import com.tenio.core.network.entities.protocols.Response;
 
 /**
@@ -46,10 +40,7 @@ public interface Server {
 	/**
 	 * Start the server base on your own configurations
 	 */
-	void start(Configuration configuration, EventHandler eventHandler)
-			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
-			InvocationTargetException, NoSuchMethodException, SecurityException, ServiceRuntimeException,
-			NotDefinedSubscribersException, ConfigurationException, InterruptedException;
+	void start(BootstrapHandler bootstrapHandler, String[] params) throws Exception;
 
 	/**
 	 * Shut down the server and close all services
