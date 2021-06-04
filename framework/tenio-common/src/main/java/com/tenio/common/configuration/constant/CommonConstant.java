@@ -28,14 +28,11 @@ import com.tenio.common.pool.ElementsPool;
 /**
  * All base constants' values for the server are defined here. This class should
  * not be modified.
- * 
- * @author kong
- * 
  */
 public final class CommonConstant {
 
 	private CommonConstant() {
-		
+
 	}
 
 	/**
@@ -57,6 +54,8 @@ public final class CommonConstant {
 	 * Base FPS in server
 	 */
 	public static final float FPS = 1 / 60.0f;
+
+	public static final String DEFAULT_CONFIGURATION_PACKAGE = "com.tenio.common.configuration";
 
 	public static final String DEFAULT_BOOTSTRAP_PACKAGE = "com.tenio.core.bootstrap";
 
