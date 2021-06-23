@@ -26,18 +26,18 @@ package com.tenio.examples.example6.handlers;
 import com.tenio.common.bootstrap.annotations.Component;
 import com.tenio.core.extension.AbstractExtension;
 import com.tenio.core.extension.events.EventSystemMonitoring;
+import com.tenio.examples.client.ServerUtility;
 
 @Component
 public final class SystemMonitoringHandler extends AbstractExtension implements EventSystemMonitoring {
-
-	private static final int CONVERT_TO_MB = 1024 * 1024;
 
 	@Override
 	public void handle(double cpuUsage, long totalMemory, long usedMemory, long freeMemory, int countRunningThreads) {
 		var info = String.format(
 				"cpuUsage: %.2f%%; totalMemory: %.3fMB; usedMemory: %.3fMB; freeMemory: %.3fMB; runningThreads: %d",
-				(float) cpuUsage * 100, (float) totalMemory / CONVERT_TO_MB, (float) usedMemory / CONVERT_TO_MB,
-				(float) freeMemory / CONVERT_TO_MB, countRunningThreads);
+				(float) cpuUsage * 100, ServerUtility.convertBytesToMB(totalMemory),
+				ServerUtility.convertBytesToMB(usedMemory), ServerUtility.convertBytesToMB(freeMemory),
+				countRunningThreads);
 
 		info("SYSTEM MONITORING", info);
 	}
