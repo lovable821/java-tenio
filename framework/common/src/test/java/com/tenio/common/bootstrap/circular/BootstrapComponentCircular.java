@@ -24,8 +24,16 @@ THE SOFTWARE.
 
 package com.tenio.common.bootstrap.circular;
 
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+
 /**
  * This case should be checked in the future.
  */
-public class BootstrapComponentCircular {
+class BootstrapComponentCircular {
+
+  @Test
+  @Disabled("Disabled until finding the solution")
+  void createCircularDependenciesShouldThrowError() {
+  }
 }
