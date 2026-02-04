@@ -211,7 +211,7 @@ Please check out the [documentations directory](documentations) for more details
 
 ## Installation
 ```sh
-$ git clone https://github.com/congcoi123/tenio.git
+$ git clone https://github.com/lovable821/java-tenio.git
 ```
 
 ## Examples
